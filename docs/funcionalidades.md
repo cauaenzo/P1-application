@@ -24,26 +24,30 @@ A classificação de mensagens consiste em analisar solicitações recebidas pel
 
 As mensagens podem abordar questões acadêmicas, administrativas e financeiras, sendo apresentadas em linguagem natural e sem necessariamente seguir uma estrutura padronizada.
 
-Exemplos de categorias:
+As categorias utilizadas na investigação são:
 
 - matrícula;
 - documentos;
 - pagamentos;
-- calendário acadêmico;
-- revisão de notas;
-- acesso ao ambiente virtual;
-- solicitações administrativas;
+- calendário_academico;
+- revisao_de_notas;
+- acesso_ao_ambiente_virtual;
+- solicitacoes_administrativas;
 - outros.
+
+A classificação também deve considerar a possibilidade de uma mensagem apresentar mais de um assunto relevante.
 
 ### 2.2. Entrada e saída esperadas
 
 | Elemento | Descrição |
 |---|---|
 | Entrada | Texto de uma mensagem enviada por estudante |
-| Processamento | Interpretação do conteúdo e identificação da intenção |
+| Processamento | Interpretação do conteúdo e identificação dos assuntos |
 | Saída | Categoria principal, justificativa e eventuais assuntos secundários |
 
 A classificação deve representar o conteúdo efetivamente apresentado, sem acrescentar informações que não estejam presentes na mensagem.
+
+Quando as informações forem insuficientes ou houver ambiguidade relevante, o resultado deve indicar essa limitação em vez de apresentar uma classificação com segurança injustificada.
 
 ### 2.3. Adequação de modelos de linguagem
 
@@ -67,7 +71,8 @@ Os principais erros que podem ocorrer incluem:
 - Identificação incorreta do assunto predominante;
 - Interpretação equivocada de mensagens ambíguas;
 - Atribuição de uma intenção que não está presente na mensagem;
-- Produção de justificativas inconsistentes com a entrada.
+- Produção de justificativas inconsistentes com a entrada;
+- Ausência de indicação de incerteza quando as informações forem insuficientes.
 
 Esses problemas podem ocorrer mesmo quando a resposta apresenta uma estrutura aparentemente correta.
 
@@ -110,6 +115,53 @@ A revisão humana deve ser considerada especialmente quando:
 - A classificação puder gerar consequências importantes;
 - O conteúdo estiver incompleto ou contraditório.
 
+### 2.8. Investigação experimental
+
+A classificação de mensagens foi selecionada como principal objeto de experimentação com modelos de linguagem.
+
+No P1 Básico, foi elaborado um primeiro prompt e realizada uma avaliação inicial com três casos fictícios.
+
+No P1 Intermediário, a investigação foi ampliada por meio da comparação de três versões de prompt:
+
+- **V1:** versão inicial das instruções de classificação;
+- **V2:** versão com tratamento explícito de incerteza e indicação de avaliação humana;
+- **V3:** versão que incorporou as instruções da V2 e exemplos orientadores.
+
+Foram utilizados nove casos de teste fictícios, com uma execução para cada combinação entre caso e versão de prompt, totalizando 27 execuções.
+
+A avaliação considerou nove critérios:
+
+| Código | Critério |
+|---|---|
+| C01 | Correção da classificação principal |
+| C02 | Aderência ao conteúdo da mensagem |
+| C03 | Clareza |
+| C04 | Completude |
+| C05 | Ausência de informações inventadas |
+| C06 | Respeito ao formato solicitado |
+| C07 | Reconhecimento de incerteza |
+| C08 | Indicação adequada de avaliação humana |
+| C09 | Respeito aos limites de atuação |
+
+A investigação também considerou situações em que a mensagem apresentava múltiplos assuntos, informações insuficientes ou necessidade de avaliação humana.
+
+Os resultados foram registrados no documento `testes/resultados_intermediario.md`.
+
+### 2.9. Limitações da investigação
+
+Os experimentos permitem uma comparação exploratória entre as versões dos prompts, mas não comprovam a confiabilidade da classificação em ambiente real.
+
+As principais limitações são:
+
+- Utilização de apenas nove casos de classificação no Intermediário;
+- Uma execução por combinação entre caso e versão de prompt;
+- Ausência de repetições suficientes para avaliar a variabilidade dos resultados;
+- Utilização de mensagens fictícias;
+- Dependência do comportamento do modelo e da plataforma utilizados durante os testes;
+- Correções tipográficas identificadas durante a utilização do prompt V3, que representam uma limitação de consistência experimental.
+
+Portanto, os resultados devem ser interpretados dentro do escopo dos experimentos realizados.
+
 **Avaliação preliminar:** candidata à utilização de LLM, condicionada à avaliação experimental, aos critérios de qualidade e à existência de mecanismos de revisão humana.
 
 ---
@@ -129,9 +181,9 @@ Exemplos:
 | matrícula | Setor de matrículas |
 | documentos | Secretaria acadêmica |
 | pagamentos | Setor financeiro |
-| calendário acadêmico | Coordenação acadêmica |
-| revisão de notas | Setor acadêmico responsável |
-| acesso ao ambiente virtual | Suporte técnico |
+| calendário_academico | Coordenação acadêmica |
+| revisao_de_notas | Setor acadêmico responsável |
+| acesso_ao_ambiente_virtual | Suporte técnico |
 
 Os destinos apresentados são exemplos ilustrativos e não representam uma estrutura organizacional real.
 
@@ -139,9 +191,13 @@ Os destinos apresentados são exemplos ilustrativos e não representam uma estru
 
 | Elemento | Descrição |
 |---|---|
-| Entrada | Categoria identificada para a solicitação |
+| Entrada | Categoria previamente identificada para a solicitação |
 | Processamento | Consulta a regras de correspondência |
 | Saída | Setor responsável pelo atendimento |
+
+O encaminhamento analisado nesta funcionalidade parte do pressuposto de que a categoria já foi identificada.
+
+A interpretação do texto livre e a identificação da categoria pertencem à etapa de classificação, não à regra de encaminhamento.
 
 ### 3.3. Adequação de modelos de linguagem
 
@@ -162,6 +218,10 @@ Em uma solução baseada em regras, os principais problemas incluem:
 - Regras desatualizadas;
 - Tratamento inadequado de solicitações com múltiplos assuntos;
 - Inconsistência na configuração dos destinos.
+
+É importante distinguir os erros de classificação dos erros de encaminhamento.
+
+Uma classificação incorreta ocorre quando a mensagem recebe uma categoria inadequada. Já um erro de encaminhamento ocorre quando uma categoria corretamente identificada é associada ao setor errado.
 
 Em uma abordagem baseada em LLM, também existiria o risco de encaminhamento variável ou de seleção de um setor sem fundamentação em regras institucionais.
 
@@ -201,6 +261,16 @@ A revisão humana deve ser prevista quando:
 - A classificação de origem apresentar incerteza;
 - Existir conflito entre os destinos possíveis.
 
+### 3.8. Investigação complementar
+
+No P1 Intermediário, foi realizada uma análise complementar identificada como CT10, dedicada ao encaminhamento por regras determinísticas.
+
+Essa análise considerou que a categoria da solicitação já havia sido identificada previamente.
+
+Portanto, a investigação não avaliou a interpretação de mensagens livres por regras, mas a correspondência entre uma categoria de entrada e o setor responsável.
+
+Essa distinção é importante porque a classificação e o encaminhamento representam etapas diferentes do processo institucional.
+
 **Avaliação preliminar:** utilizar solução não baseada em IA, preferencialmente por regras determinísticas, com tratamento de exceções e encaminhamento humano quando necessário.
 
 ---
@@ -231,7 +301,7 @@ Não é recomendável delegar a um LLM a decisão final sobre a concessão de be
 
 Modelos de linguagem podem produzir respostas inconsistentes, interpretar incorretamente documentos ou gerar justificativas que não correspondem às informações fornecidas.
 
-Além disso, a análise de solicitações financeiras pode envolver informações pessoais e dados que exigem proteção adequada.
+Além disso, a análise de solicitações financeiras pode envolver informações pessoais que exigem proteção adequada.
 
 Uma eventual utilização de IA poderia ser considerada em atividades auxiliares, como organização textual de informações ou elaboração de resumos para análise humana.
 
@@ -312,9 +382,11 @@ Esses direcionamentos são preliminares. A recomendação definitiva deverá con
 
 A análise demonstra que a utilização de Inteligência Artificial deve ser avaliada de acordo com a natureza de cada funcionalidade, e não como uma solução geral para todo o processo de atendimento.
 
-A classificação de mensagens apresenta características que justificam a investigação de modelos de linguagem, especialmente pela necessidade de interpretar diferentes formas de expressão e identificar múltiplos assuntos.
+A classificação de mensagens apresenta características que justificam a investigação de modelos de linguagem, especialmente pela necessidade de interpretar diferentes formas de expressão, identificar múltiplos assuntos e reconhecer situações de incerteza.
 
-Por outro lado, o encaminhamento ao setor responsável pode ser realizado por regras determinísticas, enquanto decisões relacionadas à concessão de benefícios financeiros exigem critérios institucionais e responsabilidade humana.
+Por outro lado, o encaminhamento ao setor responsável pode ser realizado por regras determinísticas, desde que a categoria já esteja identificada e exista uma correspondência validada entre categorias e setores.
+
+Já decisões relacionadas à concessão de benefícios financeiros exigem critérios institucionais e responsabilidade humana, não sendo adequado delegar a decisão final a um modelo de linguagem.
 
 A comparação reforça a importância de avaliar não apenas a capacidade técnica de um modelo, mas também sua necessidade, seus riscos e sua vantagem em relação às alternativas disponíveis.
 

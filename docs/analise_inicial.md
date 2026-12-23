@@ -126,7 +126,7 @@ Consiste em utilizar informações de solicitações para auxiliar avaliações 
 
 Exemplos incluem revisão de notas, análise de documentação e concessão de benefícios financeiros.
 
-Essas atividades podem envolver dados pessoais, documentos e informações sensíveis para a vida acadêmica ou financeira dos envolvidos.
+Essas atividades podem envolver dados pessoais e informações que exigem proteção adequada.
 
 Uma decisão incorreta pode produzir consequências relevantes. Portanto, não se considera adequado delegar a um modelo de linguagem a responsabilidade final por essas decisões.
 
@@ -165,7 +165,7 @@ Essas abordagens podem apresentar vantagens relacionadas à previsibilidade, sim
 
 Entretanto, também podem apresentar limitações diante de mensagens pouco estruturadas, expressões variadas e solicitações que exigem interpretação contextual.
 
-A comparação entre essas alternativas e os modelos de linguagem será importante para determinar se a complexidade adicional da IA é realmente justificada.
+A comparação entre essas alternativas e os modelos de linguagem é importante para determinar se a complexidade adicional da IA é realmente justificada.
 
 ## 7. Hipóteses iniciais
 
@@ -177,7 +177,7 @@ Com base na análise do cenário, foram estabelecidas as seguintes hipóteses pa
 
 **Hipótese 3 — Decisões financeiras:** decisões relacionadas à concessão de benefícios financeiros não devem ser delegadas exclusivamente a modelos de linguagem, devido ao impacto potencial sobre os estudantes.
 
-Essas hipóteses são preliminares e deverão ser confrontadas com os resultados experimentais e a análise de riscos desenvolvida nos próximos marcos.
+Essas hipóteses são preliminares e devem ser confrontadas com os resultados experimentais e a análise de riscos desenvolvida durante o projeto.
 
 ## 8. Limites da investigação
 
@@ -193,27 +193,43 @@ Dessa forma, a investigação não contempla:
 - Treinamento de modelos próprios;
 - Tomada automatizada de decisões acadêmicas ou financeiras.
 
-Os experimentos serão realizados com mensagens fictícias, evitando a utilização de dados pessoais ou informações reais de estudantes.
+Os experimentos são realizados com mensagens fictícias, evitando a utilização de dados pessoais ou informações reais de estudantes.
 
-## 9. Direcionamento para as próximas etapas
+Os resultados obtidos possuem caráter exploratório e não devem ser interpretados como comprovação de desempenho em ambiente real.
 
-A análise inicial estabelece a base para os três marcos incrementais do projeto.
+## 9. Desenvolvimento da investigação
 
-### P1 Básico
+A análise inicial estabeleceu a base para os três marcos incrementais do projeto.
 
-Decomposição do problema, seleção de funcionalidades, análise preliminar de adequação da IA e elaboração de um primeiro prompt protótipo.
+### 9.1. P1 Básico
 
-### P1 Intermediário
+Nesta etapa foram realizadas a decomposição do problema, a seleção de funcionalidades, a análise preliminar de adequação da IA e a elaboração de um primeiro prompt protótipo.
 
-Experimentação com diferentes versões de prompts, definição de critérios de avaliação e ampliação dos casos de teste para observar o comportamento dos modelos em situações variadas.
+Também foram definidos casos iniciais para observar a capacidade de classificação de mensagens.
 
-### P1 Avançado
+### 9.2. P1 Intermediário
 
-Análise de riscos éticos, operacionais e relacionados à LGPD, definição de medidas de mitigação e elaboração de recomendações fundamentadas sobre a utilização ou não de IA em cada funcionalidade.
+Nesta etapa, a investigação da classificação foi ampliada por meio da comparação de três versões de prompt: V1, V2 e V3.
+
+Foram utilizados nove casos de teste fictícios, totalizando 27 execuções, correspondentes a uma execução para cada combinação de caso e versão de prompt.
+
+A avaliação considerou critérios relacionados à correção da classificação, aderência ao conteúdo, clareza, completude, ausência de informações inventadas, respeito ao formato, reconhecimento de incerteza, indicação de avaliação humana e respeito aos limites de atuação.
+
+Também foi realizada uma análise complementar, identificada como CT10, sobre o encaminhamento por regras determinísticas. Essa análise considerou que a categoria da solicitação já havia sido identificada previamente, concentrando-se na correspondência entre categorias e setores.
+
+Os experimentos ampliaram a investigação sobre o comportamento dos prompts, mas possuem limitações: a amostra é pequena, cada combinação foi executada uma única vez e as mensagens utilizadas são fictícias.
+
+Além disso, foram identificadas correções tipográficas durante a utilização do prompt V3, o que deve ser considerado na avaliação da consistência experimental.
+
+### 9.3. P1 Avançado
+
+A etapa avançada deverá consolidar as evidências produzidas, aprofundar a análise dos riscos éticos, operacionais e relacionados à proteção de dados e formular recomendações sobre a utilização ou não de IA em cada funcionalidade.
+
+A recomendação final deverá considerar não apenas os resultados experimentais, mas também as limitações da investigação e a comparação com alternativas convencionais.
 
 ## 10. Considerações finais
 
-A análise inicial demonstra que o atendimento de uma instituição de ensino digital reúne atividades com necessidades e níveis de complexidade diferentes.
+A análise demonstra que o atendimento de uma instituição de ensino digital reúne atividades com necessidades e níveis de complexidade diferentes.
 
 Embora modelos de linguagem possam contribuir para atividades que envolvem interpretação de linguagem natural, sua utilização não é necessariamente a alternativa mais adequada para todas as etapas do processo.
 
