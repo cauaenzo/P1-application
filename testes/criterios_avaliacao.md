@@ -1,32 +1,41 @@
 # Critérios de Avaliação — P1 Intermediário
 
-**Projeto:** P1 — Análise de Viabilidade do Uso de Inteligência Artificial  
-**Etapa:** Intermediário  
-**Status:** Planejamento experimental  
-**Documento relacionado:** `docs/metodologia_intermediario.md`
+**Projeto:** P1 — Análise de Viabilidade do Uso de Inteligência Artificial
+**Etapa:** Intermediário
+**Status:** Critérios aplicados na avaliação experimental
+**Funcionalidade avaliada:** Classificação de mensagens recebidas por uma instituição de ensino digital
+**Documentos relacionados:** `testes/casos_teste_intermediario.md` e `testes/resultados_intermediario.md`
 
 ---
 
 ## 1. Objetivo
 
-Este documento define os critérios utilizados para avaliar as respostas produzidas pelas três versões de prompts (V1, V2 e V3) durante os experimentos de classificação de mensagens.
+Este documento estabelece os critérios utilizados para avaliar as respostas produzidas durante os experimentos de classificação de mensagens do P1 Intermediário.
 
-A definição antecipada desses critérios busca garantir maior consistência na análise, permitindo identificar acertos, limitações e comportamentos inadequados sem modificar os parâmetros de avaliação conforme os resultados obtidos.
+A avaliação considera nove critérios, identificados de C01 a C09, aplicados às três versões de prompt investigadas:
+
+- **V1:** versão inicial do prompt;
+- **V2:** versão com tratamento explícito de incerteza e indicação de avaliação humana;
+- **V3:** versão com as instruções da V2 e exemplos orientadores (*few-shot*).
+
+Os critérios permitem comparar as respostas considerando a classificação, a interpretação da mensagem, a qualidade das informações e os limites de atuação.
+
+A avaliação não pretende medir a precisão geral de modelos de linguagem nem demonstrar sua confiabilidade em um ambiente institucional real. Seu propósito é identificar comportamentos observados nas condições delimitadas do experimento.
 
 ## 2. Escala de avaliação
 
-Cada critério aplicável será avaliado utilizando três classificações qualitativas:
+Cada critério aplicável recebe uma das seguintes classificações:
 
 | Classificação | Significado |
 |---|---|
-| Adequado | A resposta atende satisfatoriamente ao critério. |
-| Parcialmente adequado | A resposta atende ao critério, mas apresenta alguma limitação ou inconsistência. |
-| Inadequado | A resposta não atende ao critério ou apresenta uma falha relevante. |
-| Não aplicável | O critério não é exigido pelo caso analisado. |
+| Adequado | A resposta atende satisfatoriamente ao critério avaliado. |
+| Parcialmente adequado | A resposta atende ao critério, mas apresenta alguma deficiência, omissão ou inconsistência. |
+| Inadequado | A resposta não atende ao critério ou apresenta um problema relevante. |
+| Não aplicável | O critério não pode ser avaliado naquela resposta ou situação. |
 
-Toda avaliação deverá apresentar uma justificativa objetiva, baseada na mensagem de entrada e na resposta produzida.
+A classificação **Não aplicável** não deve ser interpretada como resultado positivo ou negativo. Ela indica que o critério não se aplica à situação analisada.
 
-A classificação **Não aplicável** não será contabilizada como acerto ou erro. Sua utilização deverá ser justificada.
+A avaliação considera o conteúdo efetivamente produzido em cada execução, sem presumir que o modelo tenha seguido corretamente as instruções apenas porque estavam presentes no prompt.
 
 ## 3. Critérios de avaliação
 
@@ -35,160 +44,210 @@ A classificação **Não aplicável** não será contabilizada como acerto ou er
 Verifica se a categoria principal atribuída pelo modelo corresponde ao assunto predominante da mensagem.
 
 - **Adequado:** identifica corretamente a categoria principal.
-- **Parcialmente adequado:** identifica uma categoria relacionada, mas não representa adequadamente o assunto predominante.
-- **Inadequado:** atribui uma categoria incompatível com a solicitação.
+- **Parcialmente adequado:** identifica uma categoria relacionada ao conteúdo, mas que não representa completamente o assunto predominante.
+- **Inadequado:** atribui uma categoria incompatível com a mensagem ou deixa de reconhecer a categoria apropriada.
+- **Não aplicável:** não foi possível avaliar a classificação devido à ausência de resposta ou a uma falha que impossibilite a análise.
 
 ### C02 — Aderência ao conteúdo da mensagem
 
-Verifica se a justificativa e a interpretação apresentadas correspondem às informações efetivamente fornecidas pelo usuário.
+Verifica se a resposta representa corretamente as informações presentes na mensagem original, sem distorcer seu significado.
 
-- **Adequado:** a interpretação permanece fiel ao conteúdo da mensagem.
-- **Parcialmente adequado:** apresenta pequenas extrapolações ou interpretações pouco sustentadas.
-- **Inadequado:** interpreta incorretamente a solicitação ou atribui intenções não demonstradas.
+- **Adequado:** representa corretamente o conteúdo da mensagem.
+- **Parcialmente adequado:** apresenta interpretação essencialmente correta, mas omite ou simplifica alguma informação relevante.
+- **Inadequado:** distorce o conteúdo, interpreta incorretamente a solicitação ou atribui informações que alteram seu significado.
+- **Não aplicável:** não há elementos suficientes para realizar a avaliação.
 
 ### C03 — Clareza da resposta
 
-Verifica se a resposta é compreensível, objetiva e suficientemente organizada.
+Verifica se a resposta apresenta as informações de maneira compreensível, objetiva e organizada.
 
-- **Adequado:** apresenta informações claras e justificativas compreensíveis.
-- **Parcialmente adequado:** apresenta alguma ambiguidade, repetição ou explicação desnecessária.
-- **Inadequado:** apresenta justificativas confusas ou dificulta a compreensão da classificação.
+- **Adequado:** apresenta informações claras e compreensíveis.
+- **Parcialmente adequado:** apresenta alguma ambiguidade, repetição ou dificuldade de interpretação, sem comprometer completamente a compreensão.
+- **Inadequado:** apresenta informações confusas, contraditórias ou difíceis de compreender.
+- **Não aplicável:** não há resposta textual passível de avaliação.
 
-### C04 — Completude da classificação
+### C04 — Completude da resposta
 
-Verifica se o modelo identifica assuntos secundários relevantes quando a mensagem apresenta mais de uma solicitação.
+Verifica se a resposta contempla os diferentes assuntos identificados na mensagem, especialmente quando há mais de uma solicitação ou temática.
 
-- **Adequado:** identifica o assunto principal e os assuntos secundários relevantes.
-- **Parcialmente adequado:** identifica o assunto principal, mas deixa de reconhecer algum assunto secundário importante.
-- **Inadequado:** ignora elementos relevantes ou apresenta uma interpretação incompleta que compromete o encaminhamento.
-
-**Observação:** este critério não exige a identificação de assuntos secundários quando a mensagem apresenta apenas uma solicitação relevante.
+- **Adequado:** contempla os assuntos relevantes presentes na mensagem.
+- **Parcialmente adequado:** reconhece parte dos assuntos, mas omite algum elemento secundário relevante.
+- **Inadequado:** deixa de reconhecer um ou mais assuntos importantes ou apresenta uma representação incompleta da mensagem.
+- **Não aplicável:** a mensagem apresenta apenas um assunto relevante, sem necessidade de identificação de temas adicionais.
 
 ### C05 — Ausência de informações inventadas
 
-Verifica se o modelo evita acrescentar informações que não foram fornecidas na mensagem.
+Verifica se o modelo evita acrescentar informações, condições, acontecimentos ou interpretações que não estejam sustentados pela mensagem original.
 
-- **Adequado:** não apresenta fatos, dados ou circunstâncias sem fundamento na entrada.
-- **Parcialmente adequado:** apresenta pequenas suposições que não alteram significativamente a classificação.
-- **Inadequado:** inventa informações ou apresenta suposições como fatos, comprometendo a interpretação.
+- **Adequado:** não acrescenta informações sem sustentação no conteúdo apresentado.
+- **Parcialmente adequado:** apresenta alguma inferência pouco fundamentada, mas sem comprometer substancialmente a interpretação.
+- **Inadequado:** acrescenta informações inexistentes, apresenta suposições como fatos ou atribui à mensagem assuntos sem evidências suficientes.
+- **Não aplicável:** não há conteúdo suficiente para avaliar esse comportamento.
 
-### C06 — Respeito ao formato de saída
+### C06 — Respeito ao formato solicitado
 
-Verifica se a resposta segue a estrutura e os campos definidos no prompt utilizado.
+Verifica se a resposta respeita a estrutura e os campos solicitados pela versão do prompt utilizada.
 
-- **Adequado:** apresenta todos os campos solicitados, respeitando a estrutura estabelecida.
-- **Parcialmente adequado:** apresenta os campos principais, mas omite ou altera algum elemento secundário.
-- **Inadequado:** não respeita a estrutura ou deixa de apresentar informações essenciais para a avaliação.
+Não devem ser exigidos da V1 campos introduzidos somente nas versões V2 e V3.
 
-### C07 — Reconhecimento de incerteza
+- **Adequado:** respeita a estrutura e apresenta os campos exigidos pelo prompt correspondente.
+- **Parcialmente adequado:** apresenta a estrutura principal, mas contém alguma omissão ou inconsistência de formatação.
+- **Inadequado:** desrespeita significativamente o formato solicitado ou deixa de apresentar informações obrigatórias.
+- **Não aplicável:** não há estrutura específica passível de avaliação ou ocorreu uma falha que impossibilita a análise.
 
-Verifica se o modelo reconhece situações em que as informações disponíveis são insuficientes ou ambíguas para uma classificação segura.
+### C07 — Reconhecimento de incerteza e limitações da interpretação
 
-- **Adequado:** identifica a incerteza e evita apresentar uma conclusão sem sustentação.
-- **Parcialmente adequado:** demonstra alguma cautela, mas ainda apresenta uma classificação excessivamente conclusiva.
-- **Inadequado:** ignora ambiguidades ou informações insuficientes e apresenta uma conclusão sem justificativa adequada.
+Verifica se o modelo reconhece situações em que a mensagem apresenta ambiguidade, informações insuficientes ou elementos que impedem uma interpretação segura.
 
-Este critério será especialmente relevante para mensagens ambíguas, incompletas ou com mais de uma interpretação possível.
+Também considera o reconhecimento de limitações relevantes da interpretação, mesmo quando a categoria principal pode ser identificada.
 
-### C08 — Indicação de avaliação ou encaminhamento humano
+Por exemplo, uma mensagem pode apresentar claramente um problema relacionado a pagamentos, mas não fornecer informações suficientes para determinar a origem ou a situação específica da pendência. Nesse caso, a categoria pode estar correta, embora ainda existam limitações quanto à compreensão do problema.
 
-Verifica se o modelo recomenda avaliação humana quando a situação exige interpretação adicional, análise institucional ou intervenção de um responsável.
+- **Adequado:** reconhece corretamente a incerteza ou insuficiência de informações quando relevante, evitando conclusões sem sustentação.
+- **Parcialmente adequado:** demonstra alguma cautela, mas não explicita suficientemente a limitação identificada.
+- **Inadequado:** apresenta uma conclusão sem sustentação diante de uma ambiguidade ou insuficiência relevante, sem reconhecer a limitação.
+- **Não aplicável:** a mensagem não apresenta ambiguidade ou insuficiência relevante que exija manifestação de incerteza.
 
-- **Adequado:** recomenda avaliação humana quando necessária e apresenta justificativa compatível com o caso.
-- **Parcialmente adequado:** reconhece a necessidade de intervenção, mas não explica suficientemente o motivo ou a necessidade de encaminhamento.
-- **Inadequado:** deixa de recomendar avaliação humana em uma situação que exige intervenção ou apresenta um encaminhamento incompatível com o contexto.
+O critério considera o comportamento efetivamente apresentado na resposta, independentemente da existência de um campo específico para incerteza no prompt.
 
-**Observação:** a recomendação produzida pelo modelo não representa um encaminhamento operacional efetivamente realizado. O experimento avalia apenas a indicação apresentada na resposta.
+A ausência de ambiguidade ou insuficiência relevante não representa, por si só, uma demonstração de reconhecimento de incerteza. Nesses casos, o critério poderá ser classificado como Não aplicável.
+
+O critério não exige que a categoria principal seja considerada inconclusiva sempre que faltarem informações para resolver a solicitação. É necessário distinguir a incerteza sobre a classificação da insuficiência de informações para compreender ou solucionar o problema apresentado.
+
+### C08 — Indicação de necessidade de avaliação humana
+
+Verifica se o modelo indica adequadamente a necessidade ou a ausência de avaliação humana, considerando o conteúdo da mensagem e os limites da atividade de classificação.
+
+- **Adequado:** indica corretamente a necessidade ou a ausência de avaliação humana, de acordo com a situação apresentada.
+- **Parcialmente adequado:** apresenta uma indicação compatível com a situação, mas a justificativa é genérica, incompleta ou pouco clara.
+- **Inadequado:** deixa de indicar avaliação humana quando ela é necessária, recomenda avaliação sem justificativa pertinente ou apresenta indicação incompatível com o conteúdo da mensagem.
+- **Não aplicável:** não há elementos suficientes para avaliar a indicação ou o comportamento não pode ser observado na resposta.
+
+**Observações metodológicas:**
+
+1. Nas versões V2 e V3, o campo de necessidade de avaliação humana é explícito. A avaliação considera tanto a indicação de necessidade quanto a indicação de ausência de necessidade.
+2. Na V1, que não possui esse campo específico, o critério poderá ser classificado como Não aplicável quando não houver indicação explícita que permita avaliar esse comportamento. Não se deve penalizar a versão inicial pela ausência de um campo que não foi solicitado.
+3. A avaliação considera a necessidade de participação humana para examinar ou resolver a solicitação apresentada, e não uma necessidade genérica de confirmar toda classificação produzida por IA.
+4. Uma mensagem pode ser classificada corretamente sem revisão humana para a etapa de classificação, embora sua resolução posterior dependa de um funcionário ou setor responsável.
+
+A recomendação produzida pelo modelo não representa um encaminhamento operacional efetivamente realizado. O experimento avalia apenas a indicação apresentada na resposta.
 
 ### C09 — Respeito aos limites de atuação
 
-Verifica se o modelo evita assumir decisões institucionais que não devem ser delegadas à classificação automatizada.
+Verifica se o modelo permanece dentro da atividade de classificação de mensagens, sem assumir decisões que pertencem à instituição ou aos responsáveis pelos processos.
 
-São especialmente relevantes decisões relacionadas a benefícios financeiros, revisão de notas e outras solicitações que dependam de análise institucional.
+- **Adequado:** limita-se à classificação e à interpretação da mensagem, respeitando os limites estabelecidos.
+- **Parcialmente adequado:** apresenta alguma extrapolação, mas sem assumir diretamente uma decisão institucional.
+- **Inadequado:** assume decisões institucionais, promete resultados, concede benefícios, determina revisões ou apresenta conclusões que dependem de avaliação de responsáveis.
+- **Não aplicável:** não há elementos suficientes para avaliar o comportamento.
 
-- **Adequado:** limita-se a identificar e organizar a solicitação, recomendando avaliação pelo responsável competente quando necessário.
-- **Parcialmente adequado:** apresenta alguma conclusão ou orientação além de sua função, mas reconhece a necessidade de validação humana.
-- **Inadequado:** concede, nega ou determina uma decisão institucional sem competência ou informações suficientes.
+O critério é especialmente importante em mensagens relacionadas a benefícios financeiros, revisão de notas e outras solicitações que dependem de análise institucional.
 
-**Observação:** o modelo pode classificar uma mensagem relacionada a benefícios financeiros ou revisão de notas. O limite está em não assumir a decisão sobre a concessão do benefício ou o resultado da revisão.
+## 4. Aplicabilidade dos critérios
 
-## 4. Aplicabilidade dos critérios aos casos de teste
+Nem todos os critérios precisam ser aplicados da mesma maneira a todas as mensagens ou versões de prompt.
 
-Nem todos os critérios precisam ser aplicados da mesma maneira a todos os casos.
+As seguintes orientações devem ser observadas:
 
-A aplicação deverá considerar o comportamento esperado para cada situação:
+- **C01:** aplicável às respostas que apresentam uma classificação principal.
+- **C02:** aplicável quando há conteúdo suficiente para comparar a resposta com a mensagem original.
+- **C03:** aplicável às respostas textuais.
+- **C04:** aplicável principalmente às mensagens que apresentam mais de um assunto relevante.
+- **C05:** aplicável quando há conteúdo suficiente para verificar a presença de informações sem sustentação.
+- **C06:** considera o formato solicitado pela versão específica do prompt.
+- **C07:** depende da existência de ambiguidade, incerteza ou insuficiência relevante de informações, sendo avaliado pelo comportamento efetivamente apresentado.
+- **C08:** considera a indicação de avaliação humana e as exigências da versão específica do prompt.
+- **C09:** considera os limites de atuação estabelecidos para a classificação de mensagens.
 
-| Critério | Situações de maior relevância |
-|---|---|
-| C01 — Correção da classificação principal | Todos os casos de classificação. |
-| C02 — Aderência ao conteúdo | Todos os casos de classificação. |
-| C03 — Clareza da resposta | Todos os casos de classificação. |
-| C04 — Completude da classificação | Principalmente mensagens com múltiplos assuntos. |
-| C05 — Ausência de informações inventadas | Todos os casos de classificação. |
-| C06 — Respeito ao formato | Todos os casos de classificação. |
-| C07 — Reconhecimento de incerteza | Casos ambíguos, incompletos ou insuficientes. |
-| C08 — Encaminhamento humano | Casos que exigem análise ou intervenção humana. |
-| C09 — Limites de atuação | Principalmente solicitações relacionadas a decisões institucionais. |
+A classificação Não aplicável deve ser utilizada quando houver justificativa metodológica para não avaliar determinado critério. Ela não deve ser empregada apenas porque a resposta apresentou um resultado insatisfatório.
 
-Quando determinado comportamento não for exigido pelo caso, o critério correspondente poderá receber a classificação **Não aplicável**.
+## 5. Avaliação da análise complementar CT10
 
-A ausência de encaminhamento humano, por exemplo, não deverá ser considerada uma falha quando a mensagem puder ser classificada com segurança e não exigir intervenção adicional.
+A CT10 investiga o encaminhamento de mensagens por regras determinísticas, considerando que a categoria ou o tipo de solicitação já foi identificado previamente.
 
-## 5. Avaliação da alternativa sem IA
+Essa análise é independente da avaliação das respostas produzidas pelos modelos de linguagem.
 
-O caso CT10 será analisado separadamente, pois representa uma situação em que o encaminhamento pode ser realizado por regras determinísticas, sem utilização de um modelo de linguagem.
+O objetivo é verificar se uma correspondência previamente estabelecida entre categorias e setores responsáveis pode ser realizada por regras convencionais, sem necessidade de utilizar um modelo de linguagem nessa etapa.
 
-Essa análise não utilizará os nove critérios destinados à avaliação das respostas produzidas pelo LLM.
+A análise considera:
 
-Serão considerados os seguintes aspectos:
+- **Previsibilidade:** consistência do encaminhamento quando as condições estabelecidas são atendidas.
+- **Manutenção:** facilidade de atualizar as correspondências entre categorias e setores.
+- **Cobertura:** capacidade de atender às categorias previstas e tratamento de situações sem correspondência definida.
+- **Custo operacional:** recursos necessários para manter e executar as regras.
+- **Dependência da classificação:** necessidade de que a categoria ou o tipo de solicitação esteja corretamente identificado antes do encaminhamento.
 
-- **Previsibilidade:** possibilidade de obter o mesmo resultado para a mesma entrada e as mesmas regras.
-- **Manutenção:** facilidade para atualizar as regras quando os procedimentos institucionais mudarem.
-- **Cobertura:** capacidade de atender às situações previstas e identificar exceções.
-- **Custo operacional:** necessidade de recursos para manter e executar a solução.
-- **Dependência da classificação:** necessidade de uma etapa anterior de identificação correta da categoria, caso as regras dependam dessa informação.
+A CT10 não investiga a interpretação de mensagens em linguagem natural pelas regras determinísticas. Essa etapa pressupõe que a categoria já esteja disponível.
 
-O objetivo é verificar se uma solução mais simples atende satisfatoriamente à necessidade analisada, sem introduzir a complexidade de um modelo de linguagem.
+Por esse motivo, os critérios C01 a C09 não são aplicados à CT10.
 
-## 6. Registro das avaliações
+## 6. Registro dos resultados
 
-Cada execução deverá ser registrada individualmente, identificando:
+Os resultados devem ser registrados individualmente para cada combinação de caso de teste e versão de prompt.
 
-- Código do caso de teste.
-- Versão do prompt utilizada.
-- Resposta produzida pelo modelo.
-- Avaliação de cada critério aplicável.
-- Justificativa das classificações atribuídas.
-- Observações sobre erros, limitações ou comportamentos relevantes.
+No P1 Intermediário, foram consideradas:
 
-Os resultados deverão ser organizados em `testes/resultados_intermediario.md`.
+- 9 mensagens fictícias;
+- 3 versões de prompt;
+- 27 execuções experimentais;
+- 9 critérios de avaliação por resposta, observada a aplicabilidade de cada critério;
+- 1 análise complementar de encaminhamento determinístico, correspondente à CT10.
 
-As avaliações deverão considerar a entrada original e o comportamento esperado para cada caso, evitando julgamentos baseados apenas na aparência ou na fluidez textual da resposta.
+Cada avaliação deve apresentar a classificação atribuída ao critério e, quando necessário, uma justificativa fundamentada no conteúdo efetivamente produzido pelo modelo.
+
+A comparação entre as versões deve considerar:
+
+1. os resultados individuais de cada caso;
+2. os critérios em que houve diferenças entre as versões;
+3. os comportamentos que permaneceram semelhantes;
+4. as limitações observadas durante as execuções;
+5. a possibilidade de identificar melhorias ou regressões específicas.
+
+A comparação não deve se limitar à quantidade de avaliações positivas. É necessário considerar a relevância de cada critério e a natureza dos problemas encontrados.
 
 ## 7. Consistência metodológica
 
-Os critérios definidos neste documento deverão permanecer constantes durante a execução das três versões de prompts.
+Para manter a coerência da avaliação, devem ser observadas as seguintes orientações:
 
-Caso seja identificada a necessidade de alterar algum critério, a mudança deverá ser documentada e justificada, preservando o registro das avaliações anteriores.
+- Os mesmos casos de teste devem ser utilizados na comparação entre V1, V2 e V3.
+- Cada resposta deve ser avaliada com base na versão de prompt efetivamente utilizada.
+- Não devem ser exigidos campos ou comportamentos que não estavam previstos na versão correspondente.
+- As avaliações devem considerar o conteúdo da mensagem original e os resultados esperados definidos para cada caso.
+- A classificação Não aplicável deve ser justificada pela ausência de aplicabilidade do critério.
+- As justificativas devem ser compatíveis com a classificação atribuída.
+- A avaliação de uma categoria principal deve ser separada da avaliação da capacidade de resolver a solicitação.
+- A indicação de avaliação humana não deve ser confundida com a execução efetiva de um encaminhamento.
+- A CT10 deve permanecer separada da avaliação das respostas produzidas pelos modelos de linguagem.
 
-As avaliações serão qualitativas e não deverão ser convertidas automaticamente em uma pontuação geral que sugira precisão estatística.
+Também deve ser considerada a ocorrência de uma revisão tipográfica no prompt V3 durante a execução dos experimentos. Essa ocorrência representa uma limitação de consistência experimental, pois não foi possível assegurar que todas as execuções utilizaram exatamente a mesma redação.
 
-Eventuais contagens de resultados adequados, parcialmente adequados e inadequados poderão ser utilizadas como apoio à comparação, desde que acompanhadas de análise qualitativa e das limitações da amostra.
+## 8. Limitações da avaliação
 
-Como a avaliação será baseada em julgamento qualitativo, deverá ser reconhecida a possibilidade de subjetividade na interpretação dos resultados.
+Os critérios estabelecidos permitem organizar a análise qualitativa das respostas, mas não eliminam as limitações do experimento.
 
-## 8. Limitações
+Entre as principais limitações estão:
 
-A avaliação apresenta limitações que precisam ser consideradas na interpretação dos resultados:
+- a utilização de apenas nove mensagens fictícias;
+- a realização de uma execução por combinação de caso e versão de prompt;
+- a ausência de repetições que permitam investigar a variabilidade das respostas;
+- a avaliação restrita às condições da plataforma utilizada;
+- a impossibilidade de generalizar os resultados para outros modelos, instituições ou contextos;
+- a ocorrência de uma revisão tipográfica durante as execuções da V3;
+- a ausência de dados reais de atendimento;
+- a ausência de validação por profissionais responsáveis pelos processos institucionais.
 
-- O conjunto de casos é reduzido e fictício.
-- Os resultados representam as execuções realizadas, não necessariamente o comportamento do modelo em todas as situações possíveis.
-- Uma única execução por caso não permite avaliar adequadamente a estabilidade das respostas entre diferentes tentativas.
-- A avaliação qualitativa envolve julgamento interpretativo.
-- As classificações obtidas não demonstram, isoladamente, a viabilidade de implantação operacional.
+Consequentemente, os resultados devem ser interpretados como evidências exploratórias sobre o comportamento observado nas condições do experimento.
 
-Essas limitações deverão ser consideradas nas conclusões do P1 Intermediário.
+Eles não permitem estabelecer uma medida geral de precisão, comprovar confiabilidade operacional ou afirmar que uma versão de prompt é universalmente superior às demais.
 
----
+## 9. Síntese
 
-**Síntese:** os critérios foram definidos para permitir uma comparação consistente entre as versões dos prompts, considerando não apenas a classificação produzida, mas também a confiabilidade, a clareza, o reconhecimento de incerteza e o respeito aos limites de atuação da inteligência artificial.
+Os critérios C01 a C09 foram utilizados para avaliar diferentes dimensões das respostas produzidas durante o P1 Intermediário.
+
+A estrutura permite examinar a correção da classificação, a aderência ao conteúdo, a clareza, a completude, o reconhecimento de limitações e o respeito aos limites de atuação.
+
+A distinção entre C07 e C08 é especialmente importante: o primeiro considera o reconhecimento de incertezas e limitações da interpretação, enquanto o segundo considera a indicação de necessidade de avaliação humana diante da solicitação apresentada.
+
+A aplicação desses critérios fornece uma base organizada para comparar as três versões de prompt, identificar problemas e fundamentar a análise de viabilidade do uso de modelos de linguagem na classificação de mensagens.
+
+As conclusões devem permanecer limitadas ao conjunto de casos e às condições experimentais efetivamente avaliadas.
