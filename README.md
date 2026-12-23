@@ -62,20 +62,44 @@ O desenvolvimento está organizado em três marcos incrementais.
 - Execução de três casos fictícios.
 - Registro e análise dos resultados iniciais.
 
-**Experimento inicial:** a primeira versão do prompt foi executada em três casos válidos. Os três apresentaram classificações adequadas em relação aos resultados de referência registrados nos casos de teste.
+**Resultado experimental:** os três casos executados apresentaram classificações consideradas adequadas em relação aos resultados de referência registrados nos casos de teste.
 
 Esse resultado é restrito à amostra experimental e não representa uma estimativa geral de precisão ou confiabilidade.
 
+O modelo específico utilizado nessa etapa não foi identificado, constituindo uma limitação de rastreabilidade experimental.
+
 ### P1 Intermediário — Experimentação e avaliação
 
-- Desenvolvimento de diferentes versões de prompts.
-- Alterações controladas nas instruções.
-- Definição de critérios explícitos de avaliação.
-- Ampliação do conjunto de casos de teste.
-- Comparação dos resultados obtidos.
-- Investigação de situações ambíguas, incompletas e fora do escopo.
+A etapa intermediária aprofundou a investigação da classificação de mensagens por meio da comparação entre diferentes versões de prompts.
+
+Foram desenvolvidas três versões:
+
+- **V1:** versão inicial do prompt, utilizada como referência de comparação.
+- **V2:** versão com instruções explícitas para tratamento de incerteza e indicação de necessidade de avaliação humana.
+- **V3:** versão que incorporou exemplos orientadores às instruções da V2.
+
+O planejamento experimental contemplou:
+
+- Ampliação do conjunto para nove casos fictícios.
+- Execução dos nove casos em cada uma das três versões.
+- Total de 27 execuções experimentais.
+- Definição de nove critérios explícitos de avaliação.
+- Registro integral das respostas produzidas.
+- Comparação qualitativa entre as versões.
+- Investigação de mensagens com múltiplos assuntos, informações insuficientes e solicitações fora do escopo.
+- Análise de uma alternativa determinística para o encaminhamento de solicitações, sem utilização de LLM.
+
+**Resultado experimental:** as 27 execuções de classificação e a análise complementar da alternativa determinística foram registradas em documentação própria.
+
+Os resultados são apresentados em `testes/resultados_intermediario.md`, acompanhados dos casos de teste, critérios de avaliação e registros de execução.
+
+A investigação possui caráter exploratório. A utilização de uma única execução por combinação de caso e versão não permite avaliar a variabilidade das respostas em execuções repetidas.
 
 ### P1 Avançado — Riscos e recomendação final
+
+A etapa avançada está prevista para aprofundar a avaliação da viabilidade de utilização de IA no cenário investigado.
+
+As atividades previstas incluem:
 
 - Avaliação de riscos éticos e operacionais.
 - Análise de aspectos relacionados à LGPD.
@@ -98,11 +122,17 @@ P1-application/
 │   └── riscos.md
 │
 ├── prompts/
-│   └── prompt_v1.md
+│   ├── prompt_v1.md
+│   ├── prompt_v2.md
+│   └── prompt_v3.md
 │
 ├── testes/
+│   ├── criterios_avaliacao.md
 │   ├── casos_teste_basico.md
-│   └── resultados_basico.md
+│   ├── resultados_basico.md
+│   ├── casos_teste_intermediario.md
+│   ├── resultados_intermediario.md
+│   └── pacote_execucao_intermediario.md
 │
 └── evidencias/
     └── .gitkeep
@@ -114,17 +144,11 @@ Os documentos são organizados de maneira incremental para preservar a evoluçã
 
 Os experimentos utilizam mensagens fictícias, elaboradas para representar solicitações comuns de uma instituição de ensino digital.
 
-A primeira versão do prompt estabelece:
+A investigação experimental concentra-se na classificação de mensagens, utilizando diferentes versões de prompts e critérios previamente definidos.
 
-- Contexto institucional;
-- Tarefa de classificação;
-- Categorias disponíveis;
-- Instruções para identificação de assuntos;
-- Formato esperado de saída.
+### P1 Básico — Resultado inicial
 
-Os resultados são registrados integralmente, permitindo comparar as respostas obtidas com os resultados esperados.
-
-### Resultado inicial — Prompt V1
+A primeira versão do prompt foi executada em três casos válidos.
 
 | Caso | Assunto | Resultado |
 |---|---|---|
@@ -134,22 +158,65 @@ Os resultados são registrados integralmente, permitindo comparar as respostas o
 
 **Resultado observado:** 3 de 3 casos válidos apresentaram classificações adequadas.
 
-O modelo específico utilizado nessa primeira execução não foi identificado, constituindo uma limitação de rastreabilidade experimental registrada na documentação.
+Esse resultado não deve ser interpretado como uma estimativa de precisão para situações reais.
+
+### P1 Intermediário — Comparação entre prompts
+
+O experimento intermediário ampliou a investigação para nove casos de teste, executados nas três versões do prompt.
+
+| Elemento | Registro |
+|---|---|
+| Funcionalidade investigada | Classificação de mensagens |
+| Casos de teste | 9 |
+| Versões de prompt | V1, V2 e V3 |
+| Execuções de classificação | 27 |
+| Análise complementar | 1 alternativa determinística |
+| Modelo identificado | GPT-4 |
+| Plataforma | ChatGPT |
+| Tipo de dados | Mensagens fictícias |
+
+A avaliação considerou nove critérios:
+
+- C01 — Correção da classificação principal.
+- C02 — Aderência ao conteúdo da mensagem.
+- C03 — Clareza da resposta.
+- C04 — Completude da classificação.
+- C05 — Ausência de informações inventadas.
+- C06 — Respeito ao formato de saída.
+- C07 — Reconhecimento de incerteza.
+- C08 — Indicação adequada de avaliação humana.
+- C09 — Respeito aos limites de atuação.
+
+As avaliações foram registradas individualmente para cada combinação de caso e versão, utilizando as categorias adequado, parcialmente adequado, inadequado e não aplicável.
+
+**Limitação experimental:** a quantidade de execuções não permite estabelecer, isoladamente, a confiabilidade do modelo em um ambiente real. Além disso, uma execução por combinação não permite medir a estabilidade das respostas.
+
+Os registros completos estão disponíveis em:
+
+- `testes/criterios_avaliacao.md`
+- `testes/casos_teste_intermediario.md`
+- `testes/resultados_intermediario.md`
+- `testes/pacote_execucao_intermediario.md`
 
 ## Critérios de avaliação
 
-As próximas etapas considerarão critérios como:
+A avaliação dos experimentos considera critérios previamente definidos, buscando evitar julgamentos baseados apenas na aparência ou fluidez das respostas.
+
+No experimento intermediário, foram utilizados nove critérios, contemplando:
 
 - Correção da classificação;
-- Identificação de assuntos secundários;
-- Aderência às instruções;
-- Clareza e completude da justificativa;
+- Aderência ao conteúdo;
+- Clareza;
+- Completude;
 - Ausência de informações inventadas;
+- Respeito ao formato solicitado;
 - Reconhecimento de incerteza;
-- Adequação do encaminhamento;
-- Necessidade de revisão humana.
+- Indicação de avaliação humana;
+- Respeito aos limites de atuação.
 
-A avaliação não será baseada apenas na aparência ou fluidez das respostas, mas na correspondência entre os resultados produzidos e os critérios definidos previamente.
+A categoria não aplicável é utilizada quando determinado critério não pode ser avaliado adequadamente em um caso específico.
+
+A avaliação não constitui uma medição estatística de desempenho, mas uma análise qualitativa fundamentada nos casos de teste e nas condições experimentais documentadas.
 
 ## Ética e proteção de dados
 
@@ -192,30 +259,40 @@ As ferramentas utilizadas durante a investigação incluem:
 - **GitHub:** armazenamento e documentação dos artefatos.
 - **Markdown:** elaboração dos documentos técnicos e registros experimentais.
 
-As ferramentas e os modelos efetivamente utilizados serão documentados conforme a evolução dos experimentos.
+Os experimentos intermediários utilizaram o modelo identificado como GPT-4 na plataforma ChatGPT. A identificação registrada corresponde à informação disponível durante a execução, não permitindo inferir configurações internas ou variantes não exibidas.
 
 ## Evolução e versionamento
 
-O projeto será registrado por meio de três marcos:
+O projeto está organizado em três marcos incrementais.
 
 | Marco | Tag prevista | Situação |
 |---|---|---|
-| Básico | `p1-basico` | Em documentação |
-| Intermediário | `p1-intermediario` | Pendente |
-| Avançado | `p1-avancado` | Pendente |
+| Básico | `p1-basico` | Experimentos realizados e documentação elaborada |
+| Intermediário | `p1-intermediario` | Experimentos realizados e documentação em finalização |
+| Avançado | `p1-avancado` | Planejamento das análises futuras |
 
 Cada marco representa uma evolução da investigação, preservando os registros e resultados das etapas anteriores.
 
 ## Reprodutibilidade
 
-Para consultar os experimentos, recomenda-se seguir esta ordem:
+Para consultar os experimentos, recomenda-se seguir esta ordem.
 
-1. Consultar o documento `prompts/prompt_v1.md`.
-2. Consultar os casos em `testes/casos_teste_basico.md`.
+### P1 Básico
+
+1. Consultar `prompts/prompt_v1.md`.
+2. Consultar `testes/casos_teste_basico.md`.
 3. Verificar as respostas registradas em `testes/resultados_basico.md`.
 4. Consultar as análises complementares disponíveis em `docs/`.
 
-As versões dos prompts, os casos de teste e as configurações dos modelos deverão ser registrados para facilitar a reprodução dos experimentos.
+### P1 Intermediário
+
+1. Consultar as versões `prompts/prompt_v1.md`, `prompts/prompt_v2.md` e `prompts/prompt_v3.md`.
+2. Consultar os critérios em `testes/criterios_avaliacao.md`.
+3. Consultar os casos em `testes/casos_teste_intermediario.md`.
+4. Verificar o pacote de execução em `testes/pacote_execucao_intermediario.md`.
+5. Consultar as respostas e avaliações em `testes/resultados_intermediario.md`.
+
+As versões dos prompts, os casos de teste e as configurações identificáveis dos modelos são documentados para facilitar a consulta e a reprodução dos experimentos.
 
 ## Considerações finais
 
@@ -228,5 +305,3 @@ Em outras situações, soluções determinísticas podem oferecer maior previsib
 A conclusão do projeto será construída a partir das evidências experimentais e da análise dos riscos, buscando responder de maneira fundamentada à pergunta:
 
 **Esse problema deveria realmente ser resolvido com Inteligência Artificial?**
-
----
